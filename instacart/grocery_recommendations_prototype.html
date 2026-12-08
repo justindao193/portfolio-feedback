@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy it again: Instacart concept prototype</title>
+<link rel="preconnect" href="https://d2guulkeunn7d8.cloudfront.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#108910;--green-d:#0B700B;--kale:#003D29;--ink:#1F2024;--ink2:#5E6066;--ink3:#72757B;--line:#E8E9EB;--chip:#F2F3F5;--img:#F6F7F8;--focus:#0B57D0;--sans:"Figtree",Arial,sans-serif;--serif:"Literata",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0}
+html{scrollbar-gutter:stable}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);height:80px;display:flex;align-items:center;gap:24px;padding:0 24px}
+.burger{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.burger:hover{background:var(--chip)}
+.logo img{height:24px;width:auto}
+.search{flex:1;max-width:640px;position:relative}
+.search input{width:100%;height:48px;border-radius:24px;border:1px solid #C7C8CD;padding:0 20px 0 48px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.search input::placeholder{color:#3D3E42;font-weight:500}
+.search input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px}
+.mode{display:flex;background:var(--chip);border-radius:22px;padding:3px}
+.mode button{height:38px;padding:0 16px;border-radius:19px;display:grid;place-items:center;font-weight:600;font-size:14px;color:#A0A2A7}
+.mode button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.when{display:flex;align-items:center;gap:10px;min-width:0}
+.when .clock{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;flex:none}
+.when .clock svg{width:14px;height:14px}
+.when b{display:block;color:var(--green);font-size:14px;font-weight:600;white-space:nowrap}
+.profile-switch{position:relative}
+.profile-button{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.profile-button:hover{color:var(--ink)}
+.profile-button svg{width:12px;height:12px;transition:transform .15s}
+.profile-button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.profile-options{position:absolute;top:calc(100% + 10px);left:-34px;z-index:50;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:6px}
+.profile-options button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border-radius:10px;text-align:left;font-size:14px}
+.profile-options button small{display:block;color:var(--ink3);font-size:12px;margin-top:1px}
+.profile-options button:hover{background:var(--chip)}
+.profile-options button[aria-selected="true"]{background:#E7F5E7;color:var(--kale);font-weight:600}
+.cartbtn{margin-left:auto;height:48px;padding:0 20px;border-radius:24px;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;gap:10px;font-size:16px;flex:none}
+.cartbtn:hover{background:var(--green-d)}
+.cartbtn svg{width:22px;height:22px}
+
+/* layout */
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr)}
+aside.side{border-right:1px solid var(--line);padding:24px 12px 40px;position:sticky;top:80px;height:calc(100vh - 80px);overflow:auto}
+.store{text-align:center;padding:0 12px 20px;border-bottom:1px solid var(--line)}
+.store .tile{width:88px;height:88px;border-radius:12px;background:#012c23;object-fit:contain;margin:0 auto 10px}
+.store b{display:block;font-size:17px}
+.store span{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.nav{padding:16px 0;border-bottom:1px solid var(--line)}
+.nav button{display:flex;align-items:center;gap:14px;width:100%;height:44px;padding:0 12px;border-radius:10px;font-weight:600;font-size:15px}
+.nav button:hover{background:var(--chip)}
+.nav button.on{background:var(--ink);color:#fff}
+.aisles h3{font-size:17px;font-weight:600;margin:20px 12px 8px}
+.aisles button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.aisles button:hover{background:var(--chip)}
+.aisles button[aria-pressed="true"]{font-weight:700}
+
+main{padding:24px 40px 80px;min-width:0}
+.cats{display:flex;gap:24px;margin-bottom:32px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:96px;text-align:center;font-size:13.5px;font-weight:500}
+.cat .ci{width:72px;height:72px;border-radius:12px;background:var(--img);margin:0 auto 8px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.cat .ci img{width:100%;height:100%;object-fit:cover}
+.cat[aria-pressed="true"] .ci{box-shadow:0 0 0 2px var(--ink)}
+
+.row{margin-bottom:40px}
+.rh{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.rh h2{font:600 22px/1.2 var(--serif);letter-spacing:-.01em;margin:0;color:#292622}
+.rh .note{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.arrows{display:flex;flex-shrink:0;gap:8px;margin-left:auto}
+.arrows button{width:40px;height:40px;border-radius:50%;background:var(--chip);display:grid;place-items:center}
+.arrows button:disabled{opacity:.45;cursor:default}
+.arrows svg{width:16px;height:16px}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 5*24px)/6);gap:24px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding-top:2px}
+.track::-webkit-scrollbar{display:none}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 24px}
+
+/* product card */
+.card{min-width:0}
+.media{position:relative;aspect-ratio:1;border-radius:12px;background:var(--img);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.media img{width:100%;height:100%;object-fit:contain;padding:6px}
+.media .ph{position:absolute;inset:0;display:grid;place-items:center;color:#B9BBC0}
+.media .ph svg{width:36%;height:36%}
+.flag{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:var(--kale);border-radius:6px;padding:3px 7px;font-size:11.5px;font-weight:600}
+.add{position:absolute;right:8px;top:8px;height:40px;padding:0 16px 0 12px;border-radius:20px;background:var(--green);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:background .15s,transform .1s}
+.add:hover{background:var(--green-d)}
+.add:active{transform:scale(.96)}
+.add svg{width:18px;height:18px}
+.price{margin-top:10px;font-weight:700;font-size:20px;line-height:1;display:flex;align-items:flex-start}
+.price sup{font-size:12px;margin-top:2px;margin-left:1px}
+.price span{font-weight:500;font-size:13px;color:var(--ink2);margin:4px 0 0 6px}
+.pname{font-size:14.5px;margin-top:6px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.psize{font-size:13px;color:var(--ink3);margin-top:3px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{visibility:hidden;position:fixed;top:0;right:0;bottom:0;width:400px;max-width:100%;background:#fff;z-index:61;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.12)}
+body.cart-open .scrim{opacity:1;pointer-events:auto}
+body.cart-open .drawer{transform:none;visibility:visible}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font:600 22px/1.2 var(--serif)}
+.dh button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.dh button:hover{background:var(--chip)}
+.dstore{padding:16px 24px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;color:var(--ink2)}
+.ditems{flex:1;overflow:auto;padding:0 24px}
+.ditem{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ditem:last-child{border-bottom:0}
+.ditem .media{border-radius:10px}
+.ditem b{display:block;font-size:14px;font-weight:500}
+.ditem span{font-size:13px;color:var(--ink2)}
+.ditem button{font-size:13px;font-weight:600;color:var(--ink2);text-decoration:underline}
+.dempty{text-align:center;color:var(--ink2);padding:48px 16px;font-size:14px}
+.dempty svg{width:44px;height:44px;color:#C3C5C9;display:block;margin:0 auto 10px}
+.dfoot{padding:16px 24px 24px;border-top:1px solid var(--line)}
+.checkout{width:100%;height:52px;border-radius:26px;background:var(--green);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px}
+.checkout span{background:var(--green-d);border-radius:20px;padding:8px 14px;font-size:15px}
+.dfoot small{display:block;text-align:center;color:var(--ink3);font-size:12px;margin-top:10px}
+
+/* responsive */
+@media (max-width:1100px){.track{grid-auto-columns:calc((100% - 4*20px)/5);gap:20px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mode,.when{display:none}.shell{grid-template-columns:220px minmax(0,1fr)}}
+@media (max-width:820px){
+  header{height:auto;flex-wrap:wrap;gap:12px;padding:12px 16px}
+  .search{order:5;flex-basis:100%;max-width:none}
+  .search input{height:44px}
+  .when{display:flex;order:3}
+  .cartbtn{height:44px;padding:0 16px}
+  .shell{grid-template-columns:1fr}
+  aside.side{display:none}
+  main{padding:20px 16px 80px}
+  .cats{gap:12px;margin-bottom:24px}.cat{width:76px;font-size:12.5px}.cat .ci{width:60px;height:60px}
+  .rh h2{font-size:18px;line-height:22px}.arrows,.rh .note{display:none}
+  .track{grid-auto-columns:42%;gap:16px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .add{height:34px;padding:0 12px 0 9px;font-size:13px}
+  .price{font-size:18px}
+}
+
+/* Storefront layout */
+header{height:80px;padding:0 24px;gap:18px}
+.burger{width:28px;height:40px;flex:none}
+.logo img{height:20px}
+.search{max-width:none}
+.search input{height:56px;border-radius:28px;border:1px solid #d8cfc1;font-size:14px;padding-left:42px}
+.mode{background:#F6F7F8;padding:4px;border-radius:26px}
+.mode button{height:44px;padding:0 18px;border-radius:22px;font-size:15px}
+.mode button[aria-pressed="true"]{box-shadow:0 0 0 2px #343538 inset;color:#343538}
+.when b{font-size:15px;color:#0A8A0A}
+.profile-button{font-size:14px;color:#343538}
+.cartbtn{height:56px;border-radius:28px;padding:0 24px;font-size:17px;background:#0A8A0A}
+.cartbtn:hover{background:#087408}
+.shell{grid-template-columns:260px minmax(0,1fr)}
+aside.side{top:80px;height:calc(100vh - 80px);padding:24px 16px 40px;border-right:0;box-shadow:1px 0 0 var(--line)}
+.store .tile{width:96px;height:72px;border-radius:4px}
+.store b{font-size:18px;font-weight:600}
+.nav{padding:16px 0}
+.nav button{height:40px;border-radius:8px;font-size:15px;font-weight:600;gap:16px;padding:0 12px}
+.nav button.on{background:#343538}
+.aisles h3{font-size:18px;font-weight:600;margin:24px 12px 12px}
+.aisles button{padding:8px 12px;font-size:15px;font-weight:500;color:#343538}
+main{padding:24px 40px 80px 44px}
+.cats{gap:clamp(12px,1.5vw,24px);margin-bottom:22px;padding:2px 2px 8px}
+.cat{width:102px;font-size:13px;font-weight:600;color:#343538}
+.cat .ci{width:72px;height:72px;border-radius:8px;background:#f6f5f2;box-shadow:inset 0 0 0 1px #e9e7e2;margin-bottom:7px}
+.cat[aria-pressed="true"] .ci{box-shadow:0 0 0 2px #343538}
+.rh{margin-bottom:12px}
+.arrows button{width:40px;height:40px;background:#eeece7}
+main{--shelf-columns:9;--shelf-gap:20px}
+@media (min-width:821px){
+  .track{grid-auto-columns:calc((100% - (var(--shelf-columns) - 1) * var(--shelf-gap))/var(--shelf-columns));gap:var(--shelf-gap)}
+  #rows .grid{grid-template-columns:repeat(var(--shelf-columns),minmax(0,1fr));column-gap:var(--shelf-gap)}
+}
+.media{border-radius:8px;background:#fff;box-shadow:none}
+.add{top:6px;right:6px;height:40px;border-radius:20px;padding:0 14px 0 12px;background:#0A8A0A;font-size:15px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.add:hover{background:#087408}
+.flag{left:auto;right:6px;bottom:6px;background:rgba(255,255,255,.95);color:#343538;font-weight:500;font-size:12px;padding:2px 6px;border-radius:4px}
+.price{margin-top:12px;font-size:20px;color:#343538}
+.price sup{font-size:13px}
+.pname{font-size:15px;color:#343538;margin-top:8px;line-height:1.25}
+.psize{font-size:14px;color:#72767E;margin-top:4px}
+@media (max-width:1500px){main{--shelf-columns:6}}
+@media (max-width:1100px){main{--shelf-columns:5}.shell{grid-template-columns:220px minmax(0,1fr)}}
+@media (max-width:820px){header{height:auto;padding:12px 16px;gap:12px}.search input{height:44px}.cartbtn{height:44px}aside.side{display:none}.shell{grid-template-columns:1fr}main{padding:20px 16px 80px}.track{grid-auto-columns:42%;gap:16px}.cat{width:80px;font-size:12.5px}.cat .ci{width:60px;height:60px}.add{height:34px;font-size:13px}}
+/* Use the same storefront at a tighter density in the case study. */
+@media (min-width:821px){
+  .case-embed header{height:68px;gap:16px;padding-inline:18px}
+  .case-embed .search input,.case-embed .cartbtn{height:44px}
+  .case-embed .mode button{height:34px;padding-inline:12px;font-size:13px}
+  .case-embed .shell{grid-template-columns:205px minmax(0,1fr)}
+  .case-embed aside.side{top:68px;height:calc(100vh - 68px);padding-inline:12px}
+  .case-embed main{padding:18px 24px 64px}
+  .case-embed .cats{gap:12px;margin-bottom:24px}
+  .case-embed .cat{width:86px;font-size:12px}
+  .case-embed .cat .ci{width:54px;height:54px;margin-bottom:6px}
+  .case-embed main{--shelf-columns:5;--shelf-gap:16px}
+  .case-embed .row{margin-bottom:30px}
+  .case-embed .add{height:34px;font-size:13px}
+}
+@media (min-width:821px) and (max-width:1100px){.when{display:flex}}
+@media (max-width:520px){
+  header{gap:8px;padding-inline:12px}
+  .burger{width:32px;height:36px}
+  .logo img{height:20px}
+  .when .clock,.when b{display:none}
+  .cartbtn{padding-inline:12px}
+  .profile-options{left:auto;right:-52px}
+}
+.row{scroll-margin-top:106px}
+.demo-prices{margin:0 0 12px;color:var(--ink2);font-size:12px}
+@media(min-width:821px){.demo-prices{display:none}}
+.profile-button:focus-visible{outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  .track{scroll-behavior:auto}
+  .drawer,.scrim,.add,.profile-button svg{transition:none}
+}
+.quantity{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:4px;min-height:40px;padding:0 4px;border-radius:22px;background:#0a8a0a;color:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.quantity button{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:19px;line-height:1}
+.quantity button:hover{background:rgba(0,0,0,.14)}
+.quantity output{min-width:14px;text-align:center;font-size:13px}
+.ditem .quantity{position:static;box-shadow:none;min-height:34px;width:max-content;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ditem .quantity button{width:30px;height:30px;color:inherit;text-decoration:none}
+.ditem .quantity button:hover{background:var(--chip)}
+.ditem .quantity svg{width:16px;height:16px}
+.cartbtn .cart-label{font-size:14px;padding-right:10px;border-right:1px solid rgba(255,255,255,.35)}
+@media(max-width:1100px){.cartbtn .cart-label{display:none}}
+@media(max-width:820px){.cats{justify-content:flex-start}.quantity{min-height:34px}.quantity button{width:25px;height:25px}}
+.case-embed .quantity{min-height:34px}
+.case-embed .quantity button{width:26px;height:26px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .card .media img{transition:transform .2s ease}
+  .card .media:hover img{transform:scale(1.035)}
+}
+/* The sample recommendations fit in one shelf at desktop sizes. */
+.recommendation-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;max-width:930px}
+.recommendations{margin-bottom:36px}
+.recommendations .media{background:#fff}
+.recommendations .media img{object-fit:contain}
+.recommendations .flag{right:auto;left:12px;bottom:12px}
+.cat .ci{display:grid;place-items:center}
+.cat .ci img{object-fit:contain;padding:6px;mix-blend-mode:multiply}
+.case-embed .recommendation-list{gap:16px;max-width:820px}
+@media(max-width:1000px){
+  .recommendation-list{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+}
+@media(max-width:540px){
+  .recommendation-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+.catalog-footer{padding-top:20px;border-top:1px solid var(--line);color:var(--ink2);font-size:13px}
+.catalog-footer a{color:inherit;text-underline-offset:3px}
+
+/* Full-screen storefront spacing */
+header .search{min-width:0}
+@media (min-width:821px){
+  body:not(.case-embed) main{padding-left:40px}
+  body:not(.case-embed) .cats{justify-content:space-between;padding-top:0;margin-bottom:10px}
+}
+@media (min-width:1501px){
+  body:not(.case-embed) header{gap:26px}
+  body:not(.case-embed) .burger{width:24px;margin-right:-6px}
+  body:not(.case-embed) .logo{margin-right:-4px}
+  body:not(.case-embed) .logo img{height:19.2px}
+  body:not(.case-embed) .mode{width:168px;flex:none;padding:0}
+  body:not(.case-embed) .mode button{flex:1;height:40px;padding:0;font-size:14px}
+  body:not(.case-embed) .when{width:214px;flex:none}
+  body:not(.case-embed) .when .clock{width:20px;height:20px}
+  body:not(.case-embed) .cartbtn{width:300px;height:54px;margin-left:0}
+  body:not(.case-embed) .cart-label{margin-right:auto;border:0;padding:0}
+  body:not(.case-embed) main{--shelf-gap:18px}
+}
+body:not(.case-embed) main .media img{padding:2px}
+body:not(.case-embed) main .add,body:not(.case-embed) main .quantity{top:0;right:0}
+body:not(.case-embed) main .pname{margin-top:5px;font-size:14px;line-height:1.25}
+body:not(.case-embed) main .psize{margin-top:3px;font-size:13px}
+
+.scrim{background:rgba(0,0,0,.2)}
+.drawer{width:520px}
+.dh{position:relative;display:flex;min-height:64px;padding:10px 48px;justify-content:center;text-align:center}
+.dh h2{font:600 14px/1.25 var(--sans)}
+.dh p{font-size:13px;color:var(--ink2);margin:2px 0 0}
+.dh button{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+.ditems{padding:0;min-height:0}
+.dstore,.dsubtotal{padding:16px;display:flex;align-items:start;justify-content:space-between;gap:8px}
+.dstore strong,.dsubtotal strong{font-size:16px}
+.dstore small{display:block;font-size:13px;color:var(--ink2);font-weight:400}
+.ditem{grid-template-columns:50px minmax(0,1fr) auto;align-items:start;gap:12px;padding:12px 16px;border:0}
+.ditem b{font-weight:600}
+.ditem .remove-item{display:block;margin-top:4px;font-size:12px}
+.ditem .media img{padding:0}
+.dsubtotal{border-block:1px solid var(--line)}
+.drelated{padding:20px 16px}
+.drelated h3{font-size:16px;margin:0 0 12px}
+.drelated .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.drelated .price{margin-top:6px;font-size:17px}
+.drelated .pname{margin-top:4px;font-size:13px}
+.drelated .psize{font-size:12px}
+.dfoot{padding:8px}
+.checkout{height:56px;padding:0 24px;border-radius:28px}
+.checkout span{padding:0;background:none}
+.dfoot small{margin:4px 0 1px}
+@media(max-width:420px){
+  .ditem{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding-inline:12px}
+  .drelated .add{top:2px;right:2px;height:30px;padding:0 8px}
+}
+
+/* ---------- Match pass vs. live storefront at 1920px (measured from screenshots) ---------- */
+.search input::placeholder{font-size:15px;font-weight:500;color:#343538}
+.search input{font-size:15px}
+.when .clock{width:24px!important;height:24px!important}
+.when .clock svg{width:16px;height:16px}
+.when b{font-size:15px;font-weight:600;line-height:20px}
+.profile-button{margin-top:6px;font-size:14px;line-height:18px}
+aside.side{padding:24px 24px 40px 12px}
+.nav{display:grid;gap:8px}
+.nav svg.i{width:22px;height:22px}
+.aisles button{padding:8px 12px;line-height:20px}
+.rh .vmore{margin-left:auto;font-size:14.5px;font-weight:600;color:#343538;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.rh .vmore+.arrows{margin-left:20px}
+.price{margin-top:8px!important}
+.pname{font-size:15px!important;line-height:18px!important;color:#343538;margin-top:4px!important}
+.psize{font-size:14px!important;line-height:18px;color:#343538!important;margin-top:0!important}
+@media (min-width:1501px){
+  body:not(.case-embed) .cats{justify-content:flex-start;gap:16px;margin-bottom:6px}
+  body:not(.case-embed) .cat{width:105px;font-size:14.5px;font-weight:500}
+  body:not(.case-embed) .cat .ci{background:transparent;box-shadow:none;margin-bottom:10px}
+  body:not(.case-embed) .cat[aria-pressed="true"] .ci{box-shadow:0 0 0 2px #343538}
+}
+@media (max-width:820px){.rh .vmore{display:none}}
+.case-embed .rh .vmore{font-size:13px}
+
+.price sup.cur{font-size:13px;margin:2px 1px 0 0}
+
+/* Category tiles: Instacart style (soft grey tile, product inside, bold label) */
+.cats .cat{font-size:14px!important;font-weight:600!important;color:#343538;line-height:18px}
+.cats .cat .ci{width:72px!important;height:72px!important;border-radius:12px!important;background:#F6F7F8!important;box-shadow:inset 0 0 0 1px #E8E9EB!important;margin:0 auto 10px!important;display:grid;place-items:center;overflow:hidden}
+.cats .cat .ci img{width:100%;height:100%;object-fit:contain;padding:10px!important;mix-blend-mode:normal}
+.cats .cat:hover .ci{box-shadow:inset 0 0 0 1px #C7C8CD!important}
+.cats .cat[aria-pressed="true"] .ci{box-shadow:inset 0 0 0 2px #343538!important}
+.case-embed .cats .cat .ci{width:56px!important;height:56px!important}
+.case-embed .cats .cat .ci img{padding:7px!important}
+.case-embed .cats .cat{font-size:12px!important}
+@media (max-width:820px){.cats .cat .ci{width:60px!important;height:60px!important}.cats .cat{font-size:12.5px!important}}
+
+/* Sidebar typography: match the storefront */
+.store b{font-size:18px!important;font-weight:600!important;color:#343538;margin-top:2px}
+.store .pinfo{display:flex!important;align-items:center;justify-content:center;gap:6px;font-size:13px!important;line-height:17px;color:#343538!important;margin-top:4px}
+.store .pinfo svg{width:12px;height:12px;flex:none}
+.nav button{font-size:15px!important;font-weight:600!important;color:#343538}
+.nav button.on{color:#fff}
+.nav svg.i{width:24px!important;height:24px!important;stroke-width:2.2}
+.aisles h3{font-size:18px!important;font-weight:600!important;color:#343538;margin:24px 12px 8px!important}
+.aisles button{font-size:15px!important;font-weight:500!important;color:#343538!important;line-height:20px;padding:8px 12px!important}
+.aisles button[aria-pressed="true"]{font-weight:700!important;background:#F6F7F8}
+.aisles button.soon{cursor:default}
+.aisles button.soon:hover{background:none}
+
+.cats .cat-static{cursor:default}
+.cats .cat-static:hover .ci{box-shadow:inset 0 0 0 1px #E8E9EB!important}
+
+/* Compact cart, wider search */
+.cartbtn{width:auto!important;min-width:0!important;height:48px!important;padding:0 18px!important;gap:8px!important;margin-left:0!important;font-size:16px!important}
+.cartbtn .cart-label{display:none!important}
+.search{flex:1 1 auto!important;max-width:none!important}
+@media (min-width:1501px){body:not(.case-embed) header{gap:24px}body:not(.case-embed) .when{width:auto!important}body:not(.case-embed) .cartbtn{width:auto!important;height:48px!important}}
+
+/* Cart: medium size with label */
+@media (min-width:1101px){
+  .cartbtn{width:184px!important;height:52px!important;padding:0 20px!important;justify-content:space-between}
+  .cartbtn .cart-label{display:block!important;font-size:15px!important;border:0!important;padding:0!important;margin-right:auto}
+}
+
+/* Even section rhythm, measured against the storefront: ~42px from card text to next title, ~22px title to cards */
+body:not(.case-embed) main .row,body:not(.case-embed) main .recommendations{margin-bottom:36px!important}
+body:not(.case-embed) main .rh{margin-bottom:15px!important}
+
+/* Often bought tag: bottom right, black text (like Instacart's Organic / In season tags) */
+.media .flag,.recommendations .media .flag{left:auto!important;right:6px!important;bottom:6px!important;color:#000!important;background:rgba(255,255,255,.95)!important;font-weight:500!important}
+
+.media .flag,.recommendations .media .flag{background:#000!important;color:#fff!important}
+
+.stock{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:600;color:#343538;line-height:18px}
+.stock svg{width:14px;height:14px;color:#0A8A0A;flex:none}
+.price .each{font-size:14px;font-weight:600;color:#343538;margin:1px 0 0 3px;align-self:flex-start}
+
+/* Often bought: same style as the storefront's "Best seller" badge */
+.media .flag,.recommendations .media .flag{right:0!important;bottom:0!important;left:auto!important;background:#343538!important;color:#fff!important;font-size:12px!important;font-weight:500!important;line-height:16px!important;padding:1px 6px!important;border-radius:4px!important;letter-spacing:0}
+
+.media .flag,.recommendations .media .flag{right:4px!important;bottom:4px!important}
+
+/* Sale price: yellow highlight + struck-through regular price + green % off */
+.price{align-items:flex-start;flex-wrap:wrap}
+.price .pv{font:inherit;color:inherit;margin:0;display:inline-flex;align-items:flex-start}
+.price.on-sale .pv{display:inline-flex;align-items:flex-start;background:#FFE600;border-radius:3px;padding:1px 3px 0}
+.price .was{font-size:14px;font-weight:500;color:#5E6066;margin:3px 0 0 6px;text-decoration-thickness:1px}
+.off{margin-top:3px;font-size:15px;font-weight:700;color:#0A8A0A;line-height:18px}
+
+.mode button:disabled{cursor:default;pointer-events:none}
+
+.cats{align-items:flex-start!important}
+.cats .cat{flex:none}
+
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<header>
+  <button class="burger" id="storeMenu" aria-label="Browse aisles" aria-controls="cats"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="#" data-home="1" aria-label="Home"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im01Ny44NiAxMi44Ny0xLjk5Mi0uMTgzYy0xLjMwNi0uMTE0LTEuODMyLS41NzItMS44MzItMS4zNzQgMC0uOTM5LjgwMS0xLjU1NyAyLjM1OC0xLjU1NyAxLjQ2NiAwIDIuMTk5LjY0IDIuMzEzIDEuNjcxaDQuNjcyYy0uMjk4LTMuMDQ1LTIuNDUtNS4xOTgtNi44NDctNS4xOTgtNC41OCAwLTcuMSAyLjMzNi03LjEgNS40MjcgMCAyLjg4NiAxLjU4IDQuNDY2IDUuNDk3IDQuNzg3bDEuOTcuMTZjMS41MzMuMTE1IDIuMDgzLjY0MSAyLjA4MyAxLjU1NyAwIC45NjItLjgwMSAxLjY3Mi0yLjQ1IDEuNjcyLTEuNTM1IDAtMi40NS0uNjg3LTIuNjEtMS45aC00LjkyNWMuNDM1IDMuMzIgMi43NzEgNS41MTggNy41MTIgNS41MTggNC42MDMgMCA3LjE0NS0yLjM1OCA3LjE0NS01LjU0MiAwLTMuMDkxLTEuNjk1LTQuNjcxLTUuNzk0LTUuMDM4Wk00MS43MzggNi4yMjljLTIuOTMxIDAtNC42NzIgMS41MzQtNS40OTYgNC42NzJoLS4yOThWNi41MDRoLTQuNjI2djE2LjY3Mmg0LjkyNHYtOS43MWMwLTIuMjIyIDEuMTQ1LTMuNDM1IDMuMjA2LTMuNDM1IDIuMDM4IDAgMy4wNDYgMS4yNiAzLjA0NiAzLjQxMnY5LjczM2g0LjkyM1YxMi41NzNjMC00LjAzMS0yLjEwNy02LjM0NC01LjY4LTYuMzQ0Wk0yNi41MzIgMEMyNC44NiAwIDIzLjYgMS4xIDIzLjYgMi43NzFjMCAxLjY3MiAxLjIzNyAyLjc3MSAyLjkwOSAyLjc3MSAxLjY3MiAwIDIuOTA4LTEuMSAyLjkwOC0yLjc3MUMyOS40MTcgMS4xMjIgMjguMTgxIDAgMjYuNTMyIDBaTTI4Ljk4MiA2LjUwNGgtNC45MjR2MTYuNjcyaDQuOTI0VjYuNTA0Wk03MS4zOTQgMi45NzdoLTMuMTM3Yy0uMDkyIDIuNjgtMS4yMzcgMy44NDctMy44MDIgNC4wNTN2My4zOWgyLjAxNnY3LjMyOGMwIDMuNjg3IDIuMTA2IDUuNzAyIDYuMjk3IDUuNzAyLjc4OCAwIDEuNTczLS4xIDIuMzM2LS4yOTdWMTkuMTlhNi43NzcgNi43NzcgMCAwIDEtMS4xOS4wOTFjLTEuNzY0IDAtMi41Mi0uNjY0LTIuNTItMi41MTlWMTAuNDJoNC4zMjlWNi41MDRoLTQuMzI5VjIuOTc3Wk0xNDkuNDg2IDEwLjQyVjYuNTA0aC00LjMyOFYyLjk3N2gtMy4wOTJjLS4wNjkgMS44NTUtLjYxOCAyLjkzMS0xLjgzMiAzLjUyN3YxMS4yNDRjMCAzLjY4NyAyLjEwNyA1LjcwMiA2LjI5OCA1LjcwMi43ODggMCAxLjU3My0uMSAyLjMzNi0uMjk3VjE5LjE5YTYuNzgxIDYuNzgxIDAgMCAxLTEuMTkxLjA5MWMtMS43NjQgMC0yLjUxOS0uNjY0LTIuNTE5LTIuNTE5VjEwLjQyaDQuMzI4Wk0xMzMuMzY0IDExLjE1M2gtLjI5OHYtNC42NWgtNC41NTd2MTYuNjczaDQuOTI0di05LjAyM2MwLTIuNDk3IDEuMTIyLTMuNTUgMy42ODctMy41NS40MzUgMCAuOTE2LjA0NiAxLjU4LjE2VjYuNDU4YTQuMDY0IDQuMDY0IDAgMCAwLTEuMzk3LS4yMjljLTEuOTkzIDAtMy4zNjcgMS4xNDUtMy45MzkgNC45MjRaTTEwMS45MjEgMTkuMjM3Yy0yLjMxMyAwLTMuOTg1LTEuNTM1LTMuOTg1LTQuNTEyIDAtMi42NTYgMS41NTctNC4zMDUgMy45MzktNC4zMDUgMi4wMzggMCAzLjIwNiAxLjE0NSAzLjU1IDIuOTc3aDQuOTkyYy0uNDgxLTQuMjgzLTMuNTQ5LTcuMTY4LTguNDczLTcuMTY4LTUuNDA1IDAtOC45NTQgMy42NjQtOC45NTQgOC42OCAwIDUuMTk4IDMuNDEyIDguNTQxIDguODg1IDguNTQxIDQuOTcgMCA4LjE5OS0yLjc3IDguNjU3LTcuMjZoLTQuOTkzYy0uMjc0IDEuODMzLTEuNTM0IDMuMDQ3LTMuNjE4IDMuMDQ3Wk04NC4yNjUgNi4yMjljLTQuMjgzIDAtNi44NyAyLjEwNy03LjMyOSA1Ljg4NWg0LjcxOGMuMTYtMS4zMDUgMS4wMDgtMS45OTIgMi40OTYtMS45OTIgMS41MTEgMCAyLjE5OC42ODcgMi4xOTggMS42NzIgMCAuODI0LS41MjYgMS4yNi0xLjg3NyAxLjUxMWwtMi4yNDUuNDEzYy0zLjk2MS43MzItNS40NzMgMi4zNTgtNS40NzMgNC45NDYgMCAyLjk1NCAyLjA4NCA0LjgxIDQuOTcgNC44MSAyLjM1OCAwIDMuODkzLTEuMSA0LjYwMy0zLjg0OGguMjk3djMuNTVoNC42NVYxMi4yOThjMC0zLjc3OS0yLjI2OC02LjA2OS03LjAwOC02LjA2OVptLS41NSAxMy44NzhjLTEuMzI4IDAtMi4wODQtLjcxLTIuMDg0LTEuNzY0IDAtLjg3LjUyNy0xLjQ2NSAxLjgzMi0xLjc2M2wuOTE2LS4yMDZjLjc5LS4xODMgMS40MDMtLjQyNyAxLjk3LS45MTd2MS43NjRjMCAyLjAzOC0xLjA3NyAyLjg4Ni0yLjYzNCAyLjg4NlpNMTE5LjI1NyA2LjIyOWMtNC4yODMgMC02Ljg3IDIuMTA3LTcuMzI4IDUuODg1aDQuNzE3Yy4xNjEtMS4zMDUgMS4wMDgtMS45OTIgMi40OTYtMS45OTIgMS41MTIgMCAyLjE5OS42ODcgMi4xOTkgMS42NzIgMCAuODI0LS41MjcgMS4yNi0xLjg3OCAxLjUxMWwtMi4yNDQuNDEzYy0zLjk2Mi43MzItNS40NzQgMi4zNTgtNS40NzQgNC45NDYgMCAyLjk1NCAyLjA4NCA0LjgxIDQuOTcgNC44MSAyLjM1OSAwIDMuODkzLTEuMSA0LjYwMy0zLjg0OGguMjk4djMuNTVoNC42NDlWMTIuMjk4YzAtMy43NzktMi4yNjgtNi4wNjktNy4wMDgtNi4wNjlabS0uNTUgMTMuODc4Yy0xLjMyOCAwLTIuMDg0LS43MS0yLjA4NC0xLjc2NCAwLS44Ny41MjctMS40NjUgMS44MzItMS43NjNsLjkxNi0uMjA2Yy43OS0uMTgzIDEuNDA0LS40MjcgMS45Ny0uOTE3djEuNzY0YzAgMi4wMzgtMS4wNzYgMi44ODYtMi42MzQgMi44ODZaIiBmaWxsPSIjMDAzRDI5Ii8+PHBhdGggZD0iTTE1Ljc3IDMuOTg5Yy0xLjAxMiAwLTEuNzM0LjQ0MS0yLjQgMS4zOTlsLTEuOTIgMi43NTdWLjI3NUg2Ljg3djcuODdMNC45NSA1LjM4OGMtLjY2NS0uOTU4LTEuMzg3LTEuMzk5LTIuNC0xLjM5OUMxLjAyMiAzLjk4OS4wMDUgNS4xMTcgMCA2LjUwN2MtLjAwNCAxLjE5LjU1NyAxLjk2NiAxLjc0IDIuNzI4bDcuNDIgNC43OCA3LjQyLTQuNzhjMS4xODMtLjc2MiAxLjc0NC0xLjUzOCAxLjc0LTIuNzI4LS4wMDQtMS4zOS0xLjAyMi0yLjUxOC0yLjU1LTIuNTE4WiIgZmlsbD0iIzBBQUQwQSIvPjxwYXRoIGQ9Ik05LjE2IDE1LjE2YzQuNDEgMCA4LjAyNSAzLjI5MiA4LjAxNSA4LjAxNkgxLjE0NUMxLjEzNiAxOC40NTQgNC43NSAxNS4xNiA5LjE2IDE1LjE2WiIgZmlsbD0iI0ZGNzAwOSIvPjwvc3ZnPg==" alt="Instacart" width="150" height="24"></a>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="sr" for="q">Search FreshMart</label><input id="q" type="search" placeholder="Search FreshMart..." autocomplete="off"></div>
+  <div class="mode" role="group" aria-label="Shopping method"><button data-method="Delivery" aria-pressed="true">Delivery</button><button aria-pressed="false" disabled aria-disabled="true" title="Not in this demo">Pickup</button></div>
+  <div class="when">
+    <span class="clock" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.4"/></svg></span>
+    <div><b id="methodLabel">Delivery preview</b>
+      <div class="profile-switch">
+        <button class="profile-button" id="shopperButton" aria-haspopup="listbox" aria-expanded="false" aria-controls="shopperOptions"><span id="shopperLabel">Shopper A</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button>
+        <div class="profile-options" id="shopperOptions" role="listbox" aria-label="Choose shopper" hidden>
+          <button role="option" data-shopper="A" aria-selected="true"><span>Shopper A<small>Long order history</small></span></button>
+          <button role="option" data-shopper="B" aria-selected="false"><span>Shopper B<small>Short order history</small></span></button>
+          <button role="option" data-shopper="C" aria-selected="false"><span>Shopper C<small>No order history</small></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="cartbtn" id="cartBtn" aria-label="Open cart" aria-controls="drawer" aria-expanded="false"><span class="cart-label" aria-hidden="true">Your cart</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span id="cartCount">0</span></button>
+</header>
+
+<div class="shell">
+  <aside class="side" aria-label="Store">
+    <div class="store"><img class="tile" src="freshmart-logo.webp" alt="" width="96" height="72"><b>FreshMart</b><span class="pinfo">Concept demo · Prices in CAD</span></div>
+    <div class="nav">
+      <button class="on" data-home="1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11.5V20h14v-8.5"/><path d="M4.5 4h15l1.8 5a2.6 2.6 0 0 1-5.1.6 2.6 2.6 0 0 1-4.2 0 2.6 2.6 0 0 1-4.2 0A2.6 2.6 0 0 1 2.7 9l1.8-5Z"/><path d="M10 20v-4.5h4V20" fill="currentColor"/></svg>Shop</button>
+      <button data-jump="bia"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12.5H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 17.6l-2.3-2.2a1.5 1.5 0 0 1 2.3-1.9 1.5 1.5 0 0 1 2.3 1.9L12 17.6Z" fill="currentColor" stroke-width="1.4"/></svg>Buy it again</button>
+      <button><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h11v17H8z"/><path d="M8 7H5v13.5h3" /><path d="M11 8h5M11 12h5M11 16h3"/></svg>Flyers</button>
+      <button><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a2 2 0 0 0 4 0V3M8 9v12"/><path d="M17 21V3c-2.2 1.4-3 4.2-3 7.5 0 1.6.9 2.5 3 2.5" fill="currentColor"/></svg>Meals</button>
+    </div>
+    <div class="aisles"><h3>Browse aisles</h3><div id="aisleList"></div></div>
+  </aside>
+  <main>
+    <h1 class="sr">FreshMart shopping concept</h1>
+    <nav class="cats" id="cats" aria-label="Shop by aisle"></nav>
+    <p class="sr" id="cartStatus" role="status"></p>
+    <p class="demo-prices">Concept demo · Prices in CAD</p>
+    <div id="rows"></div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-labelledby="cartTitle" aria-hidden="true" inert>
+  <div class="dh"><button id="closeCart" aria-label="Close cart"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div><h2 id="cartTitle">Personal FreshMart cart</h2><p id="cartShopper">Shopper A</p></div></div>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot"><button class="checkout" disabled><b>Go to checkout</b><span id="dtotal">$0.00</span></button><small>Concept demo</small></div>
+</aside>
+
+<script>
+const P = {
+  24852:["Banana","fruit","photo-1640958900081-7b069dd23e9c"],
+  13176:["Bag of Organic Bananas","fruit","photo-1603833665858-e61d17a86224"],
+  21137:["Organic Strawberries","fruit","photo-1587393855524-087f83d95bc9"],
+  47209:["Organic Hass Avocado","fruit","photo-1519162808019-7de1683fa2ad"],
+  47626:["Large Lemon","fruit","photo-1582287104445-6754664dbdb2"],
+  26209:["Limes","fruit","photo-1578855691621-8a08ea00d1fb"],
+  27966:["Organic Raspberries","fruit","photo-1563559776084-759c4c52567f"],
+  39275:["Organic Blueberries","fruit","photo-1498557850523-fd3d118b962e"],
+  45066:["Honeycrisp Apple","fruit","photo-1630563451961-ac2ff27616ab"],
+  4920:["Seedless Red Grapes","fruit","photo-1571663716920-9fd87840c9ef"],
+  39928:["Organic Kiwi","fruit","photo-1585059895524-72359e06133a"],
+  22825:["Organic D'Anjou Pears","fruit","photo-1453487021979-5b739b2849f4"],
+  21903:["Organic Baby Spinach","veg","photo-1576045057995-568f588f82fb"],
+  22935:["Organic Yellow Onion","veg","photo-1587049633312-d628ae50a8ae"],
+  24964:["Organic Garlic","veg","photo-1615477550927-6ec8445fcfe6"],
+  45007:["Organic Zucchini","veg","photo-1615485499978-1279c3d6302f"],
+  49683:["Cucumber Kirby","veg","photo-1589621316382-008455b857cd"],
+  40706:["Organic Grape Tomatoes","veg","photo-1546094096-0df4bcaaa337"],
+  42265:["Organic Baby Carrots","veg","photo-1576181256399-834e3b3a49bf"],
+  46979:["Asparagus","veg","photo-1595855759920-86582396756a"],
+  10749:["Organic Red Bell Pepper","veg","photo-1608737637507-9aaeb9f4bf30"],
+  27104:["Fresh Cauliflower","veg","photo-1613743983303-b3e89f8a2b80"],
+  28985:["Michigan Organic Kale","veg","photo-1685504513848-df0dd6893cec"],
+  31717:["Organic Cilantro","veg","photo-1535189487909-a262ad10c165"],
+  27845:["Organic Whole Milk","dairy","photo-1634141510639-d691d86f47be"],
+  27086:["Half & Half","dairy","photo-1610219171293-e9809faf73bd"],
+  49235:["Organic Half & Half","dairy","photo-1576186726115-4d51596775d1"],
+  33731:["Grated Parmesan","dairy","photo-1589881133595-a3c085cb731d"],
+  24838:["Unsweetened Almondmilk","dairy","photo-1601436423474-51738541c1b1"],
+  11520:["Large Alfresco Eggs","dairy","photo-1506976785307-8732e854ad03"],
+  24535:["Plain Whole Milk Yogurt","dairy","photo-1571212515416-fef01fc43637"],
+  5077:["100% Whole Wheat Bread","bakery","photo-1534620808146-d33bb39128b2"],
+  30489:["Original Hummus","bakery","photo-1603133872497-f29809b750bf"],
+  31506:["Extra Virgin Olive Oil","pantry","photo-1610547939489-73202bc6afda"],
+  25890:["Boneless Skinless Chicken Breasts","pantry","photo-1682991136736-a2b44623eeba"],
+  44632:["Sparkling Water Grapefruit","drinks","photo-1615482772484-1a9596278db3"],
+  35221:["Lime Sparkling Water","drinks","photo-1517093911940-08cb5b3952e7"],
+  19660:["Spring Water","drinks","photo-1616118132534-381148898bb4"],
+  204:["Free & Clear Natural Laundry Detergent For Sensitive Skin","household","photo-1626806819282-2c1dc01a5e0c"],
+};
+const DEMO_DATA = {"schema_version":1,"shoppers":{"A":{"orders":10,"ranked":[[196,10,0],[12427,10,0],[10258,9,0],[25133,8,0],[46149,3,0],[13032,3,0],[49235,2,1],[35951,1,0],[38928,1,0],[39657,1,0],[13176,2,5],[26405,2,6],[26088,2,8],[10326,1,5],[17122,1,5],[41787,1,5],[30450,1,7],[14084,1,9]]},"B":{"orders":5,"ranked":[[15680,5,0]]},"C":{"orders":0,"ranked":[],"simulated":true}},"catalogue":{"196":["Soda","drinks",""],"204":["Free & Clear Natural Laundry Detergent For Sensitive Skin","household","photo-1626806819282-2c1dc01a5e0c"],"4920":["Seedless Red Grapes","fruit","photo-1571663716920-9fd87840c9ef"],"5077":["100% Whole Wheat Bread","bakery","photo-1534620808146-d33bb39128b2"],"10258":["Pistachios","pantry",""],"10326":["Organic Fuji Apples","fruit",""],"10749":["Organic Red Bell Pepper","veg","photo-1608737637507-9aaeb9f4bf30"],"11520":["Large Alfresco Eggs","dairy","photo-1506976785307-8732e854ad03"],"12427":["Original Beef Jerky","pantry",""],"13032":["Cinnamon Toast Crunch","pantry",""],"13176":["Bag of Organic Bananas","fruit","photo-1603833665858-e61d17a86224"],"14084":["Organic Unsweetened Vanilla Almond Milk","dairy",""],"15680":["Red Plastic Cups","household",""],"17122":["Honeycrisp Apples","fruit",""],"19660":["Spring Water","drinks","photo-1616118132534-381148898bb4"],"21137":["Organic Strawberries","fruit","photo-1587393855524-087f83d95bc9"],"21903":["Organic Baby Spinach","veg","photo-1576045057995-568f588f82fb"],"22825":["Organic D'Anjou Pears","fruit","photo-1453487021979-5b739b2849f4"],"22935":["Organic Yellow Onion","veg","photo-1587049633312-d628ae50a8ae"],"24535":["Plain Whole Milk Yogurt","dairy","photo-1571212515416-fef01fc43637"],"24838":["Unsweetened Almondmilk","dairy","photo-1601436423474-51738541c1b1"],"24852":["Banana","fruit","photo-1640958900081-7b069dd23e9c"],"24964":["Organic Garlic","veg","photo-1615477550927-6ec8445fcfe6"],"25133":["Organic String Cheese","dairy",""],"25890":["Boneless Skinless Chicken Breasts","pantry","photo-1682991136736-a2b44623eeba"],"26088":["Aged White Cheddar Popcorn","pantry",""],"26209":["Limes","fruit","photo-1578855691621-8a08ea00d1fb"],"26405":["XL Pick-A-Size Paper Towel Rolls","household",""],"27086":["Half & Half","dairy","photo-1610219171293-e9809faf73bd"],"27104":["Fresh Cauliflower","veg","photo-1613743983303-b3e89f8a2b80"],"27845":["Organic Whole Milk","dairy","photo-1634141510639-d691d86f47be"],"27966":["Organic Raspberries","fruit","photo-1563559776084-759c4c52567f"],"28985":["Michigan Organic Kale","veg","photo-1685504513848-df0dd6893cec"],"30450":["Creamy Almond Butter","pantry",""],"30489":["Original Hummus","bakery","photo-1603133872497-f29809b750bf"],"31506":["Extra Virgin Olive Oil","pantry","photo-1610547939489-73202bc6afda"],"31717":["Organic Cilantro","veg","photo-1535189487909-a262ad10c165"],"33731":["Grated Parmesan","dairy","photo-1589881133595-a3c085cb731d"],"35221":["Lime Sparkling Water","drinks","photo-1517093911940-08cb5b3952e7"],"35951":["Organic Unsweetened Almond Milk","dairy",""],"38928":["0% Greek Strained Yogurt","dairy",""],"39275":["Organic Blueberries","fruit","photo-1498557850523-fd3d118b962e"],"39657":["Milk Chocolate Almonds","pantry",""],"39928":["Organic Kiwi","fruit","photo-1585059895524-72359e06133a"],"40706":["Organic Grape Tomatoes","veg","photo-1546094096-0df4bcaaa337"],"41787":["Bartlett Pears","fruit",""],"42265":["Organic Baby Carrots","veg","photo-1576181256399-834e3b3a49bf"],"44632":["Sparkling Water Grapefruit","drinks","photo-1615482772484-1a9596278db3"],"45007":["Organic Zucchini","veg","photo-1615485499978-1279c3d6302f"],"45066":["Honeycrisp Apple","fruit","photo-1630563451961-ac2ff27616ab"],"46149":["Zero Calorie Cola","drinks",""],"46979":["Asparagus","veg","photo-1595855759920-86582396756a"],"47209":["Organic Hass Avocado","fruit","photo-1519162808019-7de1683fa2ad"],"47626":["Large Lemon","fruit","photo-1582287104445-6754664dbdb2"],"49235":["Organic Half & Half","dairy","photo-1576186726115-4d51596775d1"],"49683":["Cucumber Kirby","veg","photo-1589621316382-008455b857cd"]},"aisles":{},"popular":[24852,13176,21137,21903,47209],"notes":"A/B are real historical examples. C is simulated. No final answers loaded."};
+Object.assign(P, DEMO_DATA.catalogue);
+const DISCOVERY_DATA = {"shoppers":{"A":[37710,6184,41400,45051,13575],"B":[37710,196,6184,41400,46149],"C":[]},"catalogue":{"196":["Soda","drinks",""],"6184":["Clementines","fruit",""],"13575":["Apples","fruit",""],"37710":["Trail Mix","pantry",""],"41400":["Crunchy Oats 'n Honey Granola Bars","pantry",""],"45051":["Pub Mix","pantry",""],"46149":["Zero Calorie Cola","drinks",""]}};
+const DISCOVERY_DEMO_EXTRAS = {
+  A:[21137,24535,90003,35221],
+  B:[21137,26405,204,90021]
+};
+const PHOTOS = {
+  "196": "catalog-photos/196.webp",
+  "204": "catalog-photos/204.webp",
+  "4920": "catalog-photos/4920.webp",
+  "5077": "catalog-photos/5077.webp",
+  "6184": "catalog-photos/6184.webp",
+  "10258": "catalog-photos/10258.webp",
+  "10326": "catalog-photos/10326.webp",
+  "10749": "catalog-photos/10749.webp",
+  "11520": "catalog-photos/11520.webp",
+  "12427": "catalog-photos/12427.webp",
+  "13032": "catalog-photos/13032.webp",
+  "13176": "catalog-photos/13176.webp",
+  "13575": "catalog-photos/13575.webp",
+  "14084": "catalog-photos/14084.webp",
+  "15680": "catalog-photos/15680.webp",
+  "17122": "catalog-photos/17122.webp",
+  "19660": "catalog-photos/19660.webp",
+  "21137": "catalog-photos/21137.webp",
+  "21903": "catalog-photos/21903.webp",
+  "22825": "catalog-photos/22825.webp",
+  "22935": "catalog-photos/22935.webp",
+  "24535": "catalog-photos/24535.webp",
+  "24838": "catalog-photos/24838.webp",
+  "24852": "catalog-photos/24852.webp",
+  "24964": "catalog-photos/24964.webp",
+  "25133": "catalog-photos/25133.webp",
+  "25890": "catalog-photos/25890.webp",
+  "26088": "catalog-photos/26088.webp",
+  "26209": "catalog-photos/26209.webp",
+  "26405": "catalog-photos/26405.webp",
+  "27086": "catalog-photos/27086.webp",
+  "27104": "catalog-photos/27104.webp",
+  "27845": "catalog-photos/27845.webp",
+  "27966": "catalog-photos/27966.webp",
+  "28985": "catalog-photos/28985.webp",
+  "30450": "catalog-photos/30450.webp",
+  "30489": "catalog-photos/30489.webp",
+  "31506": "catalog-photos/31506.webp",
+  "31717": "catalog-photos/31717.webp",
+  "33731": "catalog-photos/33731.webp",
+  "35221": "catalog-photos/35221.webp",
+  "35951": "catalog-photos/35951.webp",
+  "37710": "catalog-photos/37710.webp",
+  "38928": "catalog-photos/38928.webp",
+  "39275": "catalog-photos/39275.webp",
+  "39657": "catalog-photos/39657.webp",
+  "39928": "catalog-photos/39928.webp",
+  "40706": "catalog-photos/40706.webp",
+  "41400": "catalog-photos/41400.webp",
+  "41787": "catalog-photos/41787.webp",
+  "42265": "catalog-photos/42265.webp",
+  "44632": "catalog-photos/44632.webp",
+  "45007": "catalog-photos/45007.webp",
+  "45051": "catalog-photos/45051.webp",
+  "45066": "catalog-photos/45066.webp",
+  "46149": "catalog-photos/46149.webp",
+  "46979": "catalog-photos/46979.webp",
+  "47209": "catalog-photos/47209.webp",
+  "47626": "catalog-photos/47626.webp",
+  "49235": "catalog-photos/49235.webp",
+  "49683": "catalog-photos/49683.webp",
+  "90001": "catalog-photos/90001.webp",
+  "90002": "catalog-photos/90002.webp",
+  "90003": "catalog-photos/90003.webp",
+  "90004": "catalog-photos/90004.webp",
+  "90005": "catalog-photos/90005.webp",
+  "90006": "catalog-photos/90006.webp",
+  "90007": "catalog-photos/90007.webp",
+  "90008": "catalog-photos/90008.webp",
+  "90009": "catalog-photos/90009.webp",
+  "90010": "catalog-photos/90010.webp",
+  "90011": "catalog-photos/90011.webp",
+  "90012": "catalog-photos/90012.webp",
+  "90013": "catalog-photos/90013.webp",
+  "90014": "catalog-photos/90014.webp",
+  "90015": "catalog-photos/90015.webp",
+  "90016": "catalog-photos/90016.webp",
+  "90017": "catalog-photos/90017.webp",
+  "90018": "catalog-photos/90018.webp",
+  "90019": "catalog-photos/90019.webp",
+  "90020": "catalog-photos/90020.webp",
+  "90021": "catalog-photos/90021.webp",
+};
+const AISLES = {fruit:"Fruit",veg:"Vegetables",dairy:"Dairy & eggs",bakery:"Bakery & deli",pantry:"Pantry & meat",drinks:"Drinks",household:"Household"};
+const SHOPPERS = DEMO_DATA.shoppers;
+for (const [id,item] of Object.entries(DISCOVERY_DATA.catalogue)) if (!P[id]) P[id]=item;
+P[90001] = ["Armstrong Extra Old Cheddar","dairy",""];
+Object.assign(P, {
+  49235: ["Natrel Organic 10% Half & Half Cream", "bakery", ""],
+  90015: ["Irrésistible Cajun Style Turkey Breast", "bakery", ""],
+  90016: ["Mastro Genoa Salami", "bakery", ""],
+  90017: ["Mastro Hot Genoa Salami", "bakery", ""],
+  90018: ["Irrésistible Oven Roasted Seasoned Turkey Breast", "bakery", ""],
+  90019: ["Fresh 2 Go Almond Turkey Havarti Wrap", "bakery", ""],
+  90020: ["Lysol Lavender & Cotton Blossom Cleaner Spray", "household", ""],
+  90021: ["Dawn Platinum Powerwash Dish Spray, Fresh Scent", "household", ""],
+  90002: ["Butter Croissants", "bakery", ""],
+  90003: ["Dempster’s Original Bagels", "bakery", ""],
+  90004: ["ACE Bakery Sourdough Baguette", "bakery", ""],
+  90005: ["Front Street Bakery Chocolate Chunk Cookies", "bakery", ""],
+  90006: ["Irrésistible Classic Black Forest Ham", "bakery", ""],
+  90007: ["Canada Dry Ginger Ale", "drinks", ""],
+  90008: ["Pepsi Cola", "drinks", ""],
+  90009: ["Gatorade Cool Blue", "drinks", ""],
+  90010: ["Sprite Lemon-Lime Soda", "drinks", ""],
+  90011: ["Dawn Platinum Dishwashing Liquid", "household", ""],
+  90012: ["Lysol Power Toilet Bowl Cleaner", "household", ""],
+  90013: ["The Pink Stuff Foaming Toilet Cleaner", "household", ""],
+  90014: ["Mr. Clean Platinum Cherry Blossom", "household", ""],
+});
+const SHELF_PRODUCTS = {
+  "49235": {"name": "Natrel Organic 10% Half & Half Cream", "size": "1 L", "cents": 629},
+  "90015": {"name": "Irrésistible Cajun Style Turkey Breast", "size": "100 g", "cents": 349},
+  "90016": {"name": "Mastro Genoa Salami", "size": "100 g", "cents": 459},
+  "90017": {"name": "Mastro Hot Genoa Salami", "size": "100 g", "cents": 459},
+  "90018": {"name": "Irrésistible Oven Roasted Seasoned Turkey Breast", "size": "100 g", "cents": 370},
+  "90019": {"name": "Fresh 2 Go Almond Turkey Havarti Wrap", "size": "1 wrap", "cents": 700},
+  "90020": {"name": "Lysol Lavender & Cotton Blossom Cleaner Spray", "size": "650 mL", "cents": 497},
+  "90021": {"name": "Dawn Platinum Powerwash Dish Spray, Fresh Scent", "size": "473 mL", "cents": 497},
+  "90002": {"name": "Butter Croissants", "size": "6 ct", "cents": 549},
+  "90003": {"name": "Dempster’s Original Bagels", "size": "6 ct · 450 g", "cents": 377},
+  "90004": {"name": "ACE Bakery Sourdough Baguette", "size": "320 g", "cents": 399},
+  "90005": {"name": "Front Street Bakery Chocolate Chunk Cookies", "size": "1 box", "cents": 599},
+  "90006": {"name": "Irrésistible Classic Black Forest Ham", "size": "100 g", "cents": 399},
+  "90007": {"name": "Canada Dry Ginger Ale", "size": "355 mL", "cents": 99},
+  "90008": {"name": "Pepsi Cola", "size": "2 L", "cents": 248},
+  "90009": {"name": "Gatorade Cool Blue", "size": "6 × 591 mL", "cents": 698},
+  "90010": {"name": "Sprite Lemon-Lime Soda", "size": "2 L", "cents": 248},
+  "90011": {"name": "Dawn Platinum Dishwashing Liquid", "size": "431 mL", "cents": 347},
+  "90012": {"name": "Lysol Power Toilet Bowl Cleaner", "size": "2 × 710 mL", "cents": 947},
+  "90013": {"name": "The Pink Stuff Foaming Toilet Cleaner", "size": "2 treatments · 200 g", "cents": 599},
+  "90014": {"name": "Mr. Clean Platinum Cherry Blossom", "size": "1.21 L", "cents": 547},
+  "22825": {"name": "Anjou Pear", "size": "1 each · est.", "cents": 130},
+  "24535": {"name": "Astro Original Balkan Plain Yogurt 2%", "size": "750 g", "cents": 385},
+  "21137": {"name": "Organic Strawberries", "size": "454 g", "cents": 999},
+  "196": {"name": "Coca-Cola Original Taste", "size": "2 L", "cents": 299},
+  "10258": {"name": "Wonderful Sea Salt & Pepper Pistachios", "size": "155 g", "cents": 1268},
+  "25133": {"name": "Black Diamond Marble Cheestrings", "size": "24 pack · 504 g", "cents": 1097},
+  "41400": {"name": "Nature Valley Oats ’n Honey Crunchy Granola Bars", "size": "10 bars · 210 g", "cents": 347},
+  "45051": {"name": "Bassé Sweet & Spicy Pub Mix", "size": "415 g", "cents": 700},
+  "4920": {"name": "Red Seedless Grapes", "size": "1 lb", "cents": 450},
+  "10326": {"name": "Fuji Apples", "size": "1 lb", "cents": 325},
+  "13176": {"name": "Organic Bananas", "size": "1 lb", "cents": 109},
+  "21903": {"name": "President’s Choice Baby Spinach", "size": "142 g", "cents": 400},
+  "24964": {"name": "Rooster Garlic", "size": "1 kg", "cents": 599},
+  "27104": {"name": "Fresh Cauliflower", "size": "1 head", "cents": 499},
+  "24838": {"name": "Earth’s Own Unsweetened Original Almond Beverage", "size": "1.89 L", "cents": 447},
+  "31717": {"name": "Fresh Cilantro", "size": "1 bunch", "cents": 147},
+  "40706": {"name": "Farmer’s Market Grape Tomatoes", "size": "283 g", "cents": 450},
+  "42265": {"name": "Farmer’s Market Baby-Cut Carrots", "size": "340 g", "cents": 299},
+  "38928": {"name": "Liberté Greek Plain Yogurt 0%", "size": "750 g", "cents": 697},
+  "35951": {"name": "Earth’s Own Organic Unsweetened Almond Beverage", "size": "1.75 L", "cents": 549},
+  "27086": {"name": "Neilson Half & Half Cream 10%", "size": "1 L", "cents": 380},
+  "27845": {"name": "Natrel Organic Fine-Filtered 2% Milk", "size": "2 L", "cents": 598},
+  "33731": {"name": "Kraft Grated Parmesan", "size": "250 g", "cents": 687},
+  "14084": {"name": "Earth’s Own Unsweetened Vanilla Almond Beverage", "size": "1.89 L", "cents": 447},
+  "5077": {"name": "D’Italiano 100% Whole Wheat Bread", "size": "675 g", "cents": 377},
+  "30489": {"name": "President’s Choice Original Hummus", "size": "227 g", "cents": 429},
+  "12427": {"name": "Jack Link’s Teriyaki Beef Jerky", "size": "300 g", "cents": 1928},
+  "13032": {"name": "Cinnamon Toast Crunch", "size": "354 g", "cents": 287},
+  "25890": {"name": "Maple Leaf Prime Boneless Skinless Chicken Breasts", "size": "3–5 pieces · est.", "cents": 1207},
+  "90001": {"name": "Armstrong Extra Old Cheddar", "size": "400 g", "cents": 799},
+  "30450": {"name": "Nuttin’ But Spreads Smooth Almond Butter", "size": "365 g", "cents": 1000},
+  "31506": {"name": "Terra Delyssa Smooth Extra Virgin Olive Oil", "size": "1 L", "cents": 1677},
+  "39657": {"name": "Great Value Milk Chocolate Almonds", "size": "340 g", "cents": 697},
+  "19660": {"name": "evian Natural Spring Water", "size": "1 L", "cents": 319},
+  "35221": {"name": "bubly Lime Sparkling Water", "size": "12 × 355 mL", "cents": 698},
+  "44632": {"name": "Maison Perrier Sparkling Water", "size": "6 × 500 mL", "cents": 799},
+  "46149": {"name": "Coca-Cola Zero Sugar", "size": "2 L", "cents": 248},
+  "204": {"name": "Gain Moonlight Breeze Laundry Detergent", "size": "4.25 L · 100 loads", "cents": 1397},
+  "15680": {"name": "No Name Red Plastic Cups", "size": "50 × 473 mL", "cents": 875},
+  "26405": {"name": "Bounty Plus Select-A-Size Paper Towels", "size": "12 rolls", "cents": 2950}
+};
+const shelfName = id => SHELF_PRODUCTS[id]?.name ?? P[id][0];
+const IMG = id => PHOTOS[id] || "";
+/* Verified references for supplied packshots, with sample prices for the rest of the catalog. */
+const BASE = {fruit:3.49,veg:2.79,dairy:4.29,bakery:3.99,pantry:4.79,drinks:3.19,household:8.97};
+const priceCents = id => SHELF_PRODUCTS[id]?.cents ?? samplePriceCents(id);
+function samplePriceCents(id){
+  const offset=[...String(id)].reduce((sum,digit)=>sum*31+digit.charCodeAt(0),7)%300 - 120;
+  return Math.round(BASE[P[id][1]]*100) + offset;
+}
+const price = id => priceCents(id)/100;
+const money = v => v.toFixed(2);
+let shopper="A", aisle="all";
+const basket=new Map();
+const BUY_AGAIN_LIMIT=9;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const params = new URLSearchParams(location.search);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+document.documentElement.classList.toggle("case-embed", params.get("embed")==="1");
+
+const bag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const media = id => `<div class="media"><span class="ph" aria-hidden="true">${bag}</span>${IMG(id)?`<img src="${IMG(id)}" alt="" loading="lazy" decoding="async" onerror="this.remove()" style="position:relative">`:""}`;
+
+function quantity(id,count){
+  const name=esc(shelfName(id));
+  return `<div class="quantity" role="group" aria-label="Quantity for ${name}"><button data-item="${id}" data-change="-1" aria-label="Remove one ${name}">−</button><output>${count}</output><button data-item="${id}" data-change="1" aria-label="Add one ${name}">+</button></div>`;
+}
+/* Sample sale prices on about a quarter of the shelf. The shown price is the sale price; "was" is worked back from it. Not real offers. */
+function sale(id){ const h=[...String(id)].reduce((a,c)=>a*29+c.charCodeAt(0),11)%100; if(h>=26) return 0; return [15,20,25,33][h%4]; }
+const wasPrice = id => Math.round(price(id)/(1-sale(id)/100)*100)/100;
+function card(id,flag=""){
+  const name=shelfName(id), count=basket.get(id)||0, p=money(price(id)).split(".");
+  const size=SHELF_PRODUCTS[id]?.size ?? AISLES[P[id][1]];
+  return `<div class="card">${media(id)}${flag?`<span class="flag">${flag}</span>`:""}
+    ${count?quantity(id,count):`<button class="add" data-item="${id}" data-change="1" aria-label="Add ${esc(name)}">${plus}Add</button>`}</div>
+    <div class="price${sale(id)?" on-sale":""}" aria-label="$${p.join(".")}${sale(id)?`, was $${money(wasPrice(id))}`:""}"><span class="pv"><sup class="cur">$</sup>${p[0]}<sup>${p[1]}</sup></span>${sale(id)?`<s class="was">$${money(wasPrice(id))}</s>`:""}${(P[id][1]==="fruit"||P[id][1]==="veg")&&!SHELF_PRODUCTS[id]?.size&&!sale(id)?`<span class="each">each (est.)</span>`:""}</div>${sale(id)?`<div class="off">${sale(id)}% off</div>`:""}
+    <div class="pname">${esc(name)}</div><div class="psize">${esc(size)}</div>${stocked(id)?`<div class="stock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h10M5 8h6M7 11h2"/></svg>Many in stock</div>`:""}</div>`;
+}
+/* Sample stock line on about half the shelf, like the storefront. Not real inventory. */
+const stocked = id => ([...String(id)].reduce((a,c)=>a*17+c.charCodeAt(0),3)%5)<2;
+const arrows = k => `<div class="arrows"><button data-scroll="${k}" data-dir="-1" aria-label="Scroll left" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10 3-5 5 5 5"/></svg></button><button data-scroll="${k}" data-dir="1" aria-label="Scroll right"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></button></div>`;
+function rowHTML(key,title,ids,o={}){
+  if(!ids.length) return "";
+  const recommendations=o.recommendations;
+  const carousel=!recommendations||o.carousel;
+  const controls=carousel?arrows(key):"";
+  const layout=carousel?"track":"recommendation-list";
+  return `<section class="row${recommendations?" recommendations":""}" id="row-${key}"><div class="rh"><h2>${title}</h2>${o.note?`<span class="note">${o.note}</span>`:""}${controls}</div>
+    <div class="${layout}" id="track-${key}">${ids.map((id,i)=>card(id,o.flags?.[i])).join("")}</div></section>`;
+}
+function buyAgain(){
+  const s=SHOPPERS[shopper];
+  if(!s.ranked.length) return rowHTML("bia","Best sellers",[...(DEMO_DATA.popular||[]),47626,26209,27966,22935].filter(id=>P[id]));
+  const items=s.ranked.slice(0,BUY_AGAIN_LIMIT);
+  let shown=0; const flags=items.map(([id,n,ago])=>{ if(shown>=2) return ""; const t=n/s.orders>=.5?"Often bought":ago===0?"Last order":""; if(t) shown++; return t; });
+  return rowHTML("bia","Buy it again",items.map(r=>r[0]),{flags,recommendations:true,carousel:items.length>5});
+}
+const aisleArt = key => `<div class="ci"><img src="aisle-art/${key}.webp" alt="" width="160" height="160"></div>`;
+function render(){
+  const offsets=new Map([...document.querySelectorAll(".track")].map(track=>[track.id,track.scrollLeft]));
+  $("shopperLabel").textContent=`Shopper ${shopper}`;
+  document.querySelectorAll("[data-shopper]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.shopper===shopper)));
+  const q=$("q").value.trim().toLowerCase();
+  const all=Object.keys(P).map(Number).filter(id=>IMG(id));
+  let html="";
+  if(q){
+    const hits=Object.keys(P).map(Number).filter(id=>[P[id][0],shelfName(id)].some(name=>name.toLowerCase().includes(q)));
+    html=`<section class="row"><div class="rh"><h2>Results for “${esc(q)}”</h2><span class="note">${hits.length} item${hits.length===1?"":"s"}</span></div>${hits.length?`<div class="grid">${hits.map(id=>card(id)).join("")}</div>`:`<p class="psize">No results. Try “milk” or “apple”.</p>`}</section>`;
+  } else if(aisle!=="all"){
+    html=`<section class="row"><div class="rh"><h2>${AISLES[aisle]}</h2></div><div class="grid">${Object.keys(P).map(Number).filter(id=>P[id][1]===aisle).map(id=>card(id)).join("")}</div></section>`;
+  } else {
+    const discovery=[...DISCOVERY_DATA.shoppers[shopper],...(DISCOVERY_DEMO_EXTRAS[shopper]||[])];
+    const suggestions=rowHTML("ymal","You might also like",discovery,{recommendations:true,carousel:true});
+    const shelves=Object.entries(AISLES).map(([key,label])=>{
+      const items=all.filter(id=>P[id][1]===key);
+      return rowHTML(key,label,key==="bakery"?items:items.slice(0,10));
+    });
+    html=buyAgain()+suggestions+shelves.join("");
+  }
+  $("rows").innerHTML=html;
+  document.querySelectorAll(".track").forEach(track=>{
+    track.scrollTo({left:offsets.get(track.id)||0,behavior:"instant"});
+    syncArrows(track);
+  });
+  $("cats").innerHTML=Object.entries(AISLES).map(([key,label])=>
+    `<button class="cat" data-aisle="${key}" aria-pressed="${aisle===key}">${aisleArt(key)}${label}</button>`
+  ).join("")+[
+    ["meat","Meat & Seafood"],["snacks","Snacks & Candy"],["deli","Deli"]
+  ].map(([key,label])=>
+    `<div class="cat cat-static" aria-hidden="true">${aisleArt(key)}${label}</div>`
+  ).join("");
+  $("aisleList").innerHTML=Object.entries(AISLES).map(([k,v])=>`<button data-aisle="${k}" aria-pressed="${aisle===k}">${v}</button>`).join("")+["Meat & Seafood","Frozen","Snacks & Candy","Personal Care","Canned Goods & Soups","Prepared Foods","Health Care","Baby","Pets"].map(v=>`<button class="soon" title="Not in this demo">${v}</button>`).join("");
+  renderCart();
+}
+function renderCart(){
+  const items=[...basket];
+  const count=items.reduce((sum,[,qty])=>sum+qty,0);
+  const summary=`${count} item${count===1?"":"s"}`;
+  $("cartCount").textContent=count;
+  $("cartBtn").setAttribute("aria-label",`Open cart, ${summary}`);
+  $("cartShopper").textContent=`Shopper ${shopper}`;
+  const total="$"+money(items.reduce((sum,[id,qty])=>sum+priceCents(id)*qty,0)/100);
+  $("dtotal").textContent=total;
+  const picks=[...DISCOVERY_DATA.shoppers[shopper],...(DISCOVERY_DEMO_EXTRAS[shopper]||[])]
+    .filter(id=>!basket.has(id)).slice(0,3);
+  const order=items.map(([id,qty])=>`<div class="ditem">${media(id)}</div><div><b>${esc(shelfName(id))}</b><span>$${money(price(id))} each</span><button class="remove-item" data-remove="${id}" aria-label="Remove ${esc(shelfName(id))} from cart">Remove item</button></div>${quantity(id,qty)}</div>`).join("");
+  const suggestions=picks.length?`<section class="drelated"><h3>You might also like</h3><div class="grid">${picks.map(id=>card(id)).join("")}</div></section>`:"";
+  $("ditems").innerHTML=items.length?`<div class="dstore"><div><strong>FreshMart</strong><small>${summary}</small></div><strong>${total}</strong></div>${order}<div class="dsubtotal"><strong>Item subtotal</strong><strong>${total}</strong></div>${suggestions}`:`<div class="dempty">${bag}Your cart is empty.<br>Add an item to get started.</div>`;
+}
+function syncArrows(t){
+  const k=t.id.replace("track-",""), [l,r]=document.querySelectorAll(`[data-scroll="${k}"]`);
+  if(!l) return; l.disabled=t.scrollLeft<4; r.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
+}
+document.addEventListener("scroll",e=>{ if(e.target.classList&&e.target.classList.contains("track")) syncArrows(e.target); },true);
+function setMenu(open){ $("shopperOptions").hidden=!open; $("shopperButton").setAttribute("aria-expanded",String(open)); }
+function cart(open){
+  const drawer=$("drawer");
+  if(drawer.inert===!open)return;
+  document.body.classList.toggle("cart-open",open);
+  drawer.inert=!open;
+  drawer.setAttribute("aria-hidden",String(!open));
+  $("cartBtn").setAttribute("aria-expanded",String(open));
+  $(open?"closeCart":"cartBtn").focus();
+}
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".profile-switch")) setMenu(false);
+  if(e.target.id==="scrim"){ cart(false); return; }
+  const b=e.target.closest("button,a"); if(!b) return;
+  const d=b.dataset;
+  if(b.tagName==="A"&&d.home) e.preventDefault();
+  if(b.id==="shopperButton"){ setMenu($("shopperOptions").hidden); return; }
+  if(d.shopper){ shopper=d.shopper; basket.clear(); setMenu(false); render(); $("shopperButton").focus(); return; }
+  if(d.method){
+    $("methodLabel").textContent=`${d.method} preview`;
+    document.querySelectorAll("[data-method]").forEach(button=>button.setAttribute("aria-pressed",String(button===b)));
+    return;
+  }
+  if(d.item||d.remove){
+    const id=Number(d.item||d.remove);
+    const count=d.remove?0:(basket.get(id)||0)+Number(d.change);
+    const section=b.closest(".row");
+    const focused=document.activeElement===b;
+    if(count>0) basket.set(id,count);
+    else basket.delete(id);
+    render();
+    $("cartStatus").textContent=`${shelfName(id)}: ${Math.max(0,count)} in cart`;
+    if(focused){
+      const scope=section?.id?$(section.id):section?$("rows"):$("ditems");
+      const next=scope?.querySelector(`[data-item="${id}"][data-change="${count>0?d.change:1}"]`)
+        ||scope?.querySelector("button")||$("closeCart");
+      next.focus({preventScroll:true});
+    }
+    return;
+  }
+  if(d.scroll){ const t=$("track-"+d.scroll); t.scrollBy({left:+d.dir*t.clientWidth*.8}); return; }
+  if(d.aisle){ aisle=(d.aisle===aisle&&d.aisle!=="all")?"all":d.aisle; $("q").value=""; render(); window.scrollTo(0,0); return; }
+  if(d.home){ aisle="all"; $("q").value=""; render(); window.scrollTo(0,0); return; }
+  if(d.jump){
+    aisle="all"; $("q").value=""; render();
+    $("row-bia")?.scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
+    return;
+  }
+  if(b.id==="storeMenu"){
+    $("cats").scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"nearest"});
+    $("cats").querySelector("button").focus({preventScroll:true});
+    return;
+  }
+  if(b.id==="cartBtn"){ cart(true); return; }
+  if(b.id==="closeCart"){ cart(false); return; }
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ setMenu(false); cart(false); } });
+$("q").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
