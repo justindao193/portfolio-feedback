@@ -847,7 +847,33 @@ r.addEventListener('input',()=>set(+r.value));set(50)});</script>
 .js .dd .dd-co .num{transition-delay:calc(var(--i)*150ms + 780ms)!important}
 .js .dd .dd-co>div{transition-delay:calc(var(--i)*150ms + 860ms)!important}
 </style>
-<meta name="robots" content="noindex, nofollow">
+
+<style id="jd-next-ss">
+.next.nx-ss{position:relative;overflow:hidden;isolation:isolate;min-height:150px;background:linear-gradient(138deg,#F9C6A6,#FFEADB 54%,#F7BE9B)}
+.nx-ss .nx-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.nx-ss .nx-bg canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(13px);transform:scale(1.1)}
+.nx-ss small{color:rgba(90,40,16,.72)}
+.nx-ss b{color:#3A1A0B}
+.nx-ss .nx-arr{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.75);color:#3A1A0B;flex:none}
+.nx-ss .nx-faces{display:flex;align-items:center;margin-left:auto;margin-right:20px}
+.nx-face{width:48px;height:48px;box-sizing:border-box;padding:5px;object-fit:contain;border-radius:50%;background:#FFF6EF;margin-left:-12px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 18px -10px rgba(120,50,10,.45)}
+.nx-face:nth-child(1){background:#FFE3D6}.nx-face:nth-child(2){background:#FFF3C9}.nx-face:nth-child(3){background:#E9F5D3}.nx-face:nth-child(4){background:#DDF0FA}.nx-face:nth-child(5){background:#FDE3EE}.nx-face:nth-child(6){background:#FFE0E2}
+.nx-face:first-child{margin-left:0}
+@media (max-width:640px){.next.nx-ss{flex-wrap:wrap}.nx-ss>div{flex:1}.nx-ss .nx-faces{order:3;width:100%;margin:14px 0 0}.nx-face{width:36px;height:36px;padding:4px;margin-left:-10px}}
+.nx-face{--ld:0s;--hd:0s;animation:sslook 5.2s ease-in-out var(--ld) infinite}
+.nx-face:nth-child(2){--ld:-1.3s;--hd:.09s}.nx-face:nth-child(3){--ld:-2.9s;--hd:.18s}.nx-face:nth-child(4){--ld:-.7s;--hd:.27s}.nx-face:nth-child(5){--ld:-3.8s;--hd:.36s}.nx-face:nth-child(6){--ld:-2.2s;--hd:.45s}
+.nx-ss.hop .nx-face:not(.rest){animation:sslook 5.2s ease-in-out var(--ld) infinite,sshop .9s cubic-bezier(.34,1.56,.64,1) var(--hd) infinite}
+@keyframes sslook{0%,18%,100%{rotate:0deg}24%,40%{rotate:-10deg}48%,62%{rotate:9deg}70%,82%{rotate:-4deg}}
+@keyframes sshop{0%,60%,100%{translate:0 0}25%{translate:0 -9px}}
+.next.nx-ss:hover{transform:none}
+@media (prefers-reduced-motion:reduce){.nx-face,.nx-ss.hop .nx-face{animation:none}}
+.nx-ss small{text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-bottom:4px}
+.nx-ss .nx-arr{background:rgba(255,255,255,.55);box-shadow:none;transition:background-color .45s cubic-bezier(.22,1,.36,1)}
+.nx-ss:hover .nx-arr,.nx-ss:focus-visible .nx-arr{background:rgba(255,255,255,.98);box-shadow:none}
+.nx-ss .nx-arr{width:40px;height:40px;font-size:22px;line-height:1}
+
+.nx-ss .nx-arr svg{width:20px;height:20px;display:block}
+</style>
 </head>
 <body>
 
@@ -1135,7 +1161,7 @@ r.addEventListener('input',()=>set(+r.value));set(50)});</script>
 
   <div class="sub">
     <p class="eb">Next</p>
-    <a class="next" href="tstar.html"><div><small>Case study</small><b>TStar</b></div><span aria-hidden="true">→</span></a>
+    <a class="next nx-ss" href="skillswap.html"><span class="nx-bg" aria-hidden="true"><canvas class="jade-flow" data-palette="orange"></canvas></span><div><small>Case study</small><b>Swapping Unused Hobby Supplies</b></div><span class="nx-faces" aria-hidden="true"><img class="nx-face" src="skillswap/icons/characters/orange-bloom.svg" alt=""><img class="nx-face" src="skillswap/icons/characters/yellow-sun.svg" alt=""><img class="nx-face" src="skillswap/icons/characters/green-bean.svg" alt=""><img class="nx-face" src="skillswap/icons/characters/blue-fan.svg" alt=""><img class="nx-face" src="skillswap/icons/characters/pink-stack.svg" alt=""><img class="nx-face" src="skillswap/icons/characters/coral-crown.svg" alt=""></span><span class="nx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </section>
 
@@ -1410,5 +1436,11 @@ const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top
 <script src="instacart/jade-flow.js?v=multi-edge-drift" defer></script>
 <script id="jd-pfit-js">(()=>{const b=document.getElementById('pfit');if(!b)return;const f=()=>{b.style.setProperty('--s',b.clientWidth/1600)};f();new ResizeObserver(f).observe(b)})();</script>
 <script src="project-about-navigation.js" defer></script>
+
+<script>(function(){var c=document.querySelector('.nx-ss');if(!c)return;var f=[].slice.call(c.querySelectorAll('.nx-face')),stop=false;
+c.addEventListener('mouseenter',function(){stop=false;f.forEach(function(el){el.classList.remove('rest')});c.classList.add('hop')});
+c.addEventListener('mouseleave',function(){stop=true});
+f.forEach(function(el){el.addEventListener('animationiteration',function(e){if(e.animationName==='sshop'&&stop){el.classList.add('rest');if(f.every(function(x){return x.classList.contains('rest')})){c.classList.remove('hop');stop=false}}})});
+})();</script>
 </body>
 </html>

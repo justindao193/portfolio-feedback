@@ -1494,7 +1494,6 @@ body.jd-intro-on .fl-pill{animation:jdPill .45s cubic-bezier(.22,1,.36,1) 2.22s 
 #places .playground-empty h2{margin:0;font:500 20px/1.35 var(--sans);letter-spacing:-.008em;color:var(--ink)}
 @media(max-width:600px){.playground-empty{min-height:calc(100svh - 96px)}}
 </style>
-<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 
@@ -1536,27 +1535,24 @@ body.jd-intro-on .fl-pill{animation:jdPill .45s cubic-bezier(.22,1,.36,1) 2.22s 
         </div>
       </div></div>
 
-      <a class="proj" href="instacart.html">
-        <div class="thumb t-sage ic-thumb"><video poster="instacart/media/home-card-poster.jpg?v=10" muted loop playsinline preload="none" aria-label="Animation: past orders are scored and re-ranked into a Buy it again list, shoppers add items, then related products are suggested. Ends on 5x more of the next basket than best-sellers."></video></div>
-        <div class="proj-meta"><div><h3>A quicker way to find your next grocery order.</h3><p>Personalized suggestions from 3.4M past orders, built into a working shopping prototype.</p></div><span class="yr">Instacart · Independent · 2026 · Case study →</span></div>
-      </a>
-
       <a class="proj" href="deskbooking.html">
         <div class="thumb vale-thumb" style="background:#fff"><video poster="deskbooking/media/hero.jpg?v=18" muted loop playsinline preload="none" aria-label="Product video of the desk-booking app: see who is in, pick a day and book a desk" style="width:100%;height:100%;object-fit:cover"></video></div>
         <div class="proj-meta"><div><h3>Making 9 Desks Work for 40 People</h3><p>A desk-booking app designed and built with AI. Check-ins rose from 57% to 82% in 20 days.</p></div><span class="yr">Vale · Present · Case study →</span></div>
       </a>
 
-      <div class="proj coming-soon" data-project="skillswap.html" role="group" aria-label="SkillSwap, Coming Soon" style="--project-canvas:#FBE4D8">
-        <div class="thumb" aria-hidden="true"></div>
-        <div class="proj-meta"><div><h3>Coming Soon</h3></div></div>
-      </div>
+      <a class="proj" href="instacart.html">
+        <div class="thumb t-sage ic-thumb"><video poster="instacart/media/home-card-poster.jpg?v=10" muted loop playsinline preload="none" aria-label="Animation: past orders are scored and re-ranked into a Buy it again list, shoppers add items, then related products are suggested. Ends on 5x more of the next basket than best-sellers."></video></div>
+        <div class="proj-meta"><div><h3>A quicker way to find your next grocery order</h3><p>Personalized suggestions from 3.4M past orders, built into a working shopping prototype.</p></div><span class="yr">Instacart · Independent · 2026 · Case study →</span></div>
+      </a>
+
+      <a class="proj" href="skillswap.html" style="--project-canvas:#FBE4D8">
+        <div class="thumb t-peach"><img class="skill-still" src="skillswap/media/stories-home.webp" width="3200" height="1744" loading="lazy" decoding="async" alt="Three SkillSwap story cards with peeking characters"><img class="skill-frost f0" src="skillswap/media/stories-home.webp" alt="" aria-hidden="true"><img class="skill-frost f1" src="skillswap/media/stories-home.webp" alt="" aria-hidden="true"><img class="skill-frost f2" src="skillswap/media/stories-home.webp" alt="" aria-hidden="true"><img class="skill-frost f3" src="skillswap/media/stories-home.webp" alt="" aria-hidden="true"><img class="skill-frost f4" src="skillswap/media/stories-home.webp" alt="" aria-hidden="true"><img class="skill-frost f5" src="skillswap/media/stories-home.webp" alt="" aria-hidden="true"><span class="skill-fade" aria-hidden="true"></span></div>
+        <div class="proj-meta"><div><h3>Turning unused hobby supplies into someone's next project</h3><p>A local swap app shaped by research, prototyping and usability testing.</p></div><span class="yr">SkillSwap · U of T · 2026 · Case study →</span></div>
+      </a>
 
 
 
-      <div class="proj coming-soon" data-project="tstar.html" role="group" aria-label="TStar, Coming Soon" style="--project-canvas:#F5F4EB">
-        <div class="thumb" aria-hidden="true"></div>
-        <div class="proj-meta"><div><h3>Coming Soon</h3></div></div>
-      </div>
+
 
 
 
@@ -1608,7 +1604,7 @@ body.jd-intro-on .fl-pill{animation:jdPill .45s cubic-bezier(.22,1,.36,1) 2.22s 
             <div class="a4-more-grid">
               <figure class="g-kindle"><img src="about/kindle.jpg" loading="lazy" decoding="async" alt="A Kindle turned into an e-ink dashboard Justin built"></figure>
               <figure class="g-widgets"><img src="about/widgets.jpg" loading="lazy" decoding="async" alt="Custom desktop widgets Justin built"></figure>
-              <figure class="g-scuba"><video poster="about/scuba.jpg" muted loop playsinline preload="none" aria-label="Video of Justin swimming with a sea turtle"></video></figure>
+              <figure class="g-scuba"><img src="about/scuba.jpg" alt="Justin swimming with a sea turtle" loading="lazy" decoding="async"></figure>
               <figure class="g-theo"><img src="about/theo.jpg" loading="lazy" decoding="async" alt="Theo, a grey Russian Blue cat"></figure>
             </div>
           </div>
@@ -2144,15 +2140,14 @@ whenHomeViewVisible('about', () => {
 (function(){
 var main=document.getElementById('work'),grid=main&&main.querySelector('.grid');if(!grid)return;
 var cards=[].slice.call(grid.children).filter(function(e){return e.classList.contains('proj')||e.classList.contains('hc')}),wide=matchMedia('(min-width:1001px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var tint={'deskbooking.html':'#FFD86B','instacart.html':'#1E5539','skillswap.html':'#FF9B7A','tstar.html':'#5B63D8','housing.html':'#6FB3F2'};
+var tint={'deskbooking.html':'#FFD86B','instacart.html':'#1E5539','skillswap.html':'#FF9B7A','housing.html':'#6FB3F2'};
 var pill=document.createElement('div');pill.className='fl-pill';var ICO={
  'deskbooking.html':'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15.5l2 2 4-4"/>',
  'instacart.html':'<path d="M2.3 21.7s9.9-3.5 12.7-6.4a4.5 4.5 0 0 0-6.3-6.3C5.8 11.8 2.3 21.7 2.3 21.7zM8.6 14l-2-2M15.3 15l-2.4-2.5M22 9s-1.3-2-3.5-2C16.9 7 15 9 15 9s1.3 2 3.5 2S22 9 22 9zM15 2s-2 1.3-2 3.5S15 9 15 9s2-1.8 2-3.5C17 3.3 15 2 15 2z"/>',
- 'skillswap.html':'<path d="M5 9.5h14l-4.5-4.5M19 14.5H5l4.5 4.5"/>',
- 'tstar.html':'<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>',
+ 'skillswap.html':'<g transform="translate(12 12) scale(0.2516) translate(-289.7 -103.4)"><g class="ss-spin"><path d="M270 101c-1-11 7-21 19-22 10-1 18 5 21 13m-1-10 2 11-11-1M310 108c1 11-7 21-19 22-10 1-18-5-21-13m1 10-2-11 11 1" stroke="#FFF8EE" stroke-width="5"/></g></g>',
  'housing.html':'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'};
 pill.innerHTML='<span class="fl-count"><b class="fl-n">1</b> of '+cards.length+'</span><span class="dots">'+cards.map(function(c,i){var hr=c.getAttribute('href')||c.dataset.project,t=c.querySelector('h3'),nm=i?(c.getAttribute('aria-label')||(t?t.textContent.trim().slice(0,60):'Project '+i)):'Intro';
-  var PIC={'instacart.html':'instacart/carrot.png','deskbooking.html':'pill-vale-face.png','housing.html':'pill-cntower.webp','tstar.html':'pill-tstar.webp'};
+  var PIC={'instacart.html':'instacart/carrot.png','deskbooking.html':'pill-vale-face.png','housing.html':'pill-cntower.webp'};
   var inner=i?(PIC[hr]?'<img class="pic-'+hr.replace('.html','')+'" src="'+PIC[hr]+'" alt="">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[hr]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'):'<img class="pic-flower" src="nav-work.webp" alt="">';
   return '<button type="button" aria-label="'+nm.replace(/"/g,'&quot;')+'" style="--c:'+(i?(tint[hr]||'#DC4A36'):'#E9F5D8')+'">'+inner+'</button>'}).join('')+'</span>';document.body.appendChild(pill);
 var dots=[].slice.call(pill.querySelectorAll('button')),num=pill.querySelector('.fl-n'),cur=0,on=false,lastW=0,acc=0;
@@ -2682,6 +2677,11 @@ sizeAll();kick();
 #work .grid>.proj.native-card .thumb video{object-position:50% 0!important}
 #work .grid>.proj.native-card .video-bottom-softener{display:none}
 #work .grid>.proj.native-card .proj-meta p{color:rgba(20,30,36,.78)!important}
+.fl-pill button[style*="#FF9B7A"]{background:#E8632B}
+.fl-pill button[style*="#FF9B7A"] svg{width:24px;height:24px;stroke-width:1}
+.fl-pill .ss-spin{transform-box:fill-box;transform-origin:center;animation:none}
+@keyframes ssspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fl-pill .ss-spin{animation:none}}
 </style>
 <script id="jd-card-media-layout">
 /* One full-card video surface: sharp upper content, clean extended sides, blurred foot. */
@@ -2847,22 +2847,30 @@ setTimeout(()=>root.classList.remove('jd-boot'),2500);
 })();
 </script>
 <script id="jd-ic-blur-canvas">
-/* Frosted caption for the Instacart card: redraw the bottom band of the video, blurred, into a small canvas on each video frame. */
+/* Progressive frosted caption for the Instacart and desk-booking cards: the bottom of the video is redrawn into
+   stacked small canvases with rising blur, each masked to a slightly lower band, so the blur ramps up smoothly. */
 (function(){
+  var LEVELS=[1,2,4,8,16,28];
   function init(){document.querySelectorAll('#work .proj[href="instacart.html"],#work .proj[href="deskbooking.html"]').forEach(one)}
   function one(card){
     var v=card.querySelector('.thumb video');if(!v)return;
-    var th=v.parentElement,cv=document.createElement('canvas'),ctx=cv.getContext('2d');if(!ctx)return;
-    cv.className='ic-blur';cv.setAttribute('aria-hidden','true');th.appendChild(cv);
-    var R=3,BLUR=22,M=70;
+    var th=v.parentElement,layers=[];
+    LEVELS.forEach(function(bl,i){var cv=document.createElement('canvas'),ctx=cv.getContext('2d');if(!ctx)return;cv.className='ic-blur pb'+i;cv.setAttribute('aria-hidden','true');th.appendChild(cv);layers.push({cv:cv,ctx:ctx,bl:bl})});
+    var wash=document.createElement('span');wash.className='pb-wash';wash.setAttribute('aria-hidden','true');th.appendChild(wash);
     function draw(){
       if(v.readyState<2||!v.videoWidth)return;
-      var tw=th.clientWidth,tH=th.clientHeight,bw=cv.clientWidth,bh=cv.clientHeight;if(!tw||!bh)return;
-      var cw=Math.max(1,Math.round(bw/R)),ch=Math.max(1,Math.round(bh/R));if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
-      var vw=v.videoWidth,vh=v.videoHeight,s=Math.max(tw/vw,tH/vh),ox=(vw*s-tw)/2,y0=Math.max(0,tH-bh-M),P=Math.ceil(BLUR*2/R);
-      var sx=ox/s,sy=y0/s,sw=tw/s,sh=Math.min(vh-sy,(tH-y0)/s),top=(tH-bh-y0)/R;
-      ctx.filter='blur('+(BLUR/R)+'px) saturate(1.1)';
-      ctx.drawImage(v,sx,sy,sw,sh,-P,-top,cw+2*P,ch+top+P);
+      var tw=th.clientWidth,tH=th.clientHeight;if(!tw)return;
+      var vw=v.videoWidth,vh=v.videoHeight,s=Math.max(tw/vw,tH/vh),ox=(vw*s-tw)/2;
+      layers.forEach(function(L){
+        var bh=L.cv.clientHeight;if(!bh)return;
+        var R=Math.max(1,Math.min(4,L.bl/3)),cw=Math.max(1,Math.round(tw/R)),ch=Math.max(1,Math.round(bh/R));
+        if(L.cv.width!==cw||L.cv.height!==ch){L.cv.width=cw;L.cv.height=ch}
+        var y0=tH-bh,sx=ox/s,sy=y0/s,sw=tw/s,sh=bh/s,k=cw/sw,ky=ch/sh,ex=L.bl*3/s;
+        var x0=Math.max(0,sx-ex),x1=Math.min(vw,sx+sw+ex),yA=Math.max(0,sy-ex),yB=Math.min(vh,sy+sh+ex);
+        L.ctx.clearRect(0,0,cw,ch);
+        L.ctx.filter='blur('+(L.bl/R)+'px)';
+        L.ctx.drawImage(v,x0,yA,x1-x0,yB-yA,(x0-sx)*k,(yA-sy)*ky,(x1-x0)*k,(yB-yA)*ky);
+      });
     }
     var rvfc='requestVideoFrameCallback' in HTMLVideoElement.prototype;
     function frame(){draw();if(!v.paused)rvfc?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame)}
@@ -2874,5 +2882,32 @@ setTimeout(()=>root.classList.remove('jd-boot'),2500);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<style id="jd-ss-card-blur">
+#work .grid>.proj[href="skillswap.html"] .thumb{overflow:hidden}
+#work .grid>.proj[href="skillswap.html"] .skill-still{object-fit:cover!important;object-position:50% 0}
+#work .grid>.proj[href="skillswap.html"] .skill-frost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none}
+#work .grid>.proj[href="skillswap.html"] .skill-frost.f0{filter:blur(1px);mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 0px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 74px));-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 0px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 74px))}
+#work .grid>.proj[href="skillswap.html"] .skill-frost.f1{filter:blur(2px);mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 34px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 108px));-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 34px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 108px))}
+#work .grid>.proj[href="skillswap.html"] .skill-frost.f2{filter:blur(4px);mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 68px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 142px));-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 68px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 142px))}
+#work .grid>.proj[href="skillswap.html"] .skill-frost.f3{filter:blur(8px);mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 102px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 176px));-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 102px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 176px))}
+#work .grid>.proj[href="skillswap.html"] .skill-frost.f4{filter:blur(16px);mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 136px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 210px));-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 136px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 210px))}
+#work .grid>.proj[href="skillswap.html"] .skill-frost.f5{filter:blur(28px);mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 170px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 244px));-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 170px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 244px))}
+#work .grid>.proj[href="skillswap.html"] .skill-fade{position:absolute;left:0;right:0;bottom:0;height:calc(var(--caption-height,64px) + var(--home-card-inset,0px) + 170px);pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.02) 10%,rgba(255,255,255,0.08) 25%,rgba(255,255,255,0.18) 40%,rgba(255,255,255,0.32) 55%,rgba(255,255,255,0.46) 70%,rgba(255,255,255,0.56) 85%,rgba(255,255,255,0.62) 100%)}
+@media (prefers-reduced-transparency:reduce){#work .grid>.proj[href="skillswap.html"] .skill-frost{display:none}}
+</style>
+<script>(function(){var c=document.querySelector('#work .proj[href="skillswap.html"]');if(!c)return;var m=c.querySelector('.proj-meta');function f(){if(m.offsetHeight)c.style.setProperty('--caption-height',m.offsetHeight+'px')}f();addEventListener('resize',f);if(window.ResizeObserver)new ResizeObserver(f).observe(m)})();</script>
+<style id="jd-pb-blur">
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .ic-blur{position:absolute;z-index:1;left:0;right:0;bottom:0;width:100%;height:calc(var(--caption-height,64px) + var(--home-card-inset,0px) + 150px);pointer-events:none}
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .ic-blur.pb0{mask-image:linear-gradient(180deg,transparent 0px,black 74px);-webkit-mask-image:linear-gradient(180deg,transparent 0px,black 74px)}
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .ic-blur.pb1{mask-image:linear-gradient(180deg,transparent 34px,black 108px);-webkit-mask-image:linear-gradient(180deg,transparent 34px,black 108px)}
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .ic-blur.pb2{mask-image:linear-gradient(180deg,transparent 68px,black 142px);-webkit-mask-image:linear-gradient(180deg,transparent 68px,black 142px)}
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .ic-blur.pb3{mask-image:linear-gradient(180deg,transparent 102px,black 176px);-webkit-mask-image:linear-gradient(180deg,transparent 102px,black 176px)}
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .ic-blur.pb4{mask-image:linear-gradient(180deg,transparent 136px,black 210px);-webkit-mask-image:linear-gradient(180deg,transparent 136px,black 210px)}
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .ic-blur.pb5{mask-image:linear-gradient(180deg,transparent 170px,black 244px);-webkit-mask-image:linear-gradient(180deg,transparent 170px,black 244px)}
+#work .grid>.proj:is([href="instacart.html"],[href="deskbooking.html"]) .pb-wash{position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(var(--caption-height,64px) + var(--home-card-inset,0px) + 170px);pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.02) 10%,rgba(255,255,255,0.08) 25%,rgba(255,255,255,0.18) 40%,rgba(255,255,255,0.32) 55%,rgba(255,255,255,0.46) 70%,rgba(255,255,255,0.56) 85%,rgba(255,255,255,0.62) 100%)}
+#work .grid>.proj.native-card:is([href="instacart.html"],[href="deskbooking.html"]) .video-bottom-softener{display:none!important}
+</style>
+<style id="jd-caption-lower">#work .grid>.proj{padding-bottom:max(18px,calc(var(--home-card-inset,40px) - 3px))!important}</style>
 </body>
 </html>
